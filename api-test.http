@@ -1,0 +1,39 @@
+### 1) Login and get JWT token
+POST http://localhost:7070/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin"
+}
+
+### 2) Create an item (paste token from step 1 below)
+POST http://localhost:7070/items
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJpdGVtLWFwaSIsInN1YiI6ImFkbWluIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzY0ODQ4OTg5LCJleHAiOjE3NjQ4NTI1ODl9.NM0YX8QoljdS_T1LlGZR1u4yudJemKV5vuKvOekwwYY
+
+
+{
+  "name": "HTTP File Test Item",
+  "purchasePrice": 999.99,
+  "category": "VIDEO",
+  "acquisitionDate": "2024-01-01",
+  "description": "Created via .http file"
+}
+
+### 3) Get all items (no auth needed)
+GET http://localhost:7070/items
+
+### 4) Delete an item (replace {id} and paste token from step 1 below)
+DELETE http://localhost:7070/items/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJpdGVtLWFwaSIsInN1YiI6ImFkbWluIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzY0ODQ4OTg5LCJleHAiOjE3NjQ4NTI1ODl9.NM0YX8QoljdS_T1LlGZR1u4yudJemKV5vuKvOekwwYY
+
+### 5) Get all items again (no auth needed), to see if it deleted
+GET http://localhost:7070/items
+
+### 6) Use populator (paste token from step 1 below)
+POST http://localhost:7070/items/populate
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJpdGVtLWFwaSIsInN1YiI6ImFkbWluIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzY0ODQ4OTg5LCJleHAiOjE3NjQ4NTI1ODl9.NM0YX8QoljdS_T1LlGZR1u4yudJemKV5vuKvOekwwYY
+
+### 7) Get all itmes yet agai (no auth needed), to see if it was populated
+GET http://localhost:7070/items

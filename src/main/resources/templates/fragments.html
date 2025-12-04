@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(title)">
+    <title th:text="${title}"></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../public/css/styles.css" th:href="@{/css/styles.css}" rel="stylesheet"/>
+</head>
+
+<body>
+
+<header th:fragment="header" style="width:100%;border-bottom:1px solid black;">
+    <img src="../public/images/fourthingsplus.png" th:src="@{/images/fourthingsplus.png}" width="100%"/>
+</header>
+
+<footer th:fragment="footer" style="width:100%;border-top:1px solid black;">
+    Dette er så en footer.
+</footer>
+
+</body>
+</html>
+
+<!-- Below is example use of the fragments in this template, for use in html -->
+<!--<div th:replace="~{fragments :: head('Frontpage')}"></div>-->
+<!--<div th:replace="~{fragments :: header}"></div>-->
+<!--<div th:replace="~{fragments :: footer}"></div>-->
+
+<!-- For images use:
+<img src="../public/images/fourthingsplus.png" th:src="@{/images/fourthingsplus.png}" width="100%"/>
+-->
+
+<!-- To iterate over a list, use:
+<h1>Users</h1>
+<table>
+   <thead>
+   <tr>
+   <th>username</th>
+   <th>password</th>
+   <th>role</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr th:each="user : ${userList}">
+      <td th:text="${user.username}">username</td>
+      <td th:text="${user.password}">password</td>
+      <td th:text="${user.role}">role</td>
+   </tr>
+   </tbody>
+</table>
+-->
+
+<!-- For IF statements use:
+<p th:if="${not #lists.isEmpty(userList)}">Listen er ikke tom</p>
+or more comprehensively:
+<p th:text="${not #lists.isEmpty(userList) ? userList.size + ' in list' : 'Den er tom' }">Ikke tom</p>
+-->
+
+<!-- To make links use:
+<a href="createuser.html" th:href="@{/createuser}">Create account</a>
+-->
